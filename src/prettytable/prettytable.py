@@ -2371,7 +2371,7 @@ class PrettyTable:
             if self._horizontal_align_char:
                 if self._align[field] in ("l", "c"):
                     line = " " + self._horizontal_align_char + line[2:]
-                if self._align[field] == "r":
+                if self._align[field] in ("r", "c"):
                     line = line[:-2] + self._horizontal_align_char + " "
 
             bits.append(line)
