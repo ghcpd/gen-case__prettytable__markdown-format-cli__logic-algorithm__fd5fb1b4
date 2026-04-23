@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_gen-case__prettytable__markdown-format-cli__logic-algorithm__fd5fb1b4_goldeneye_xz94zi14/repo  (read & edit files here)
+- Docker container: bugbash-501413b6  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Markdown tables show broken alignment for centered columns
+
+Hi, I just updated prettytable to the latest version and noticed that my Markdown tables are no longer rendering correctly in my documentation pipeline.
+
+I have a table where most columns are centered (which I believe is the default), and when I output it as Markdown, the separator row that indicates alignment looks wrong. Previously my centered columns would have the proper indicators on both sides to tell the Markdown renderer to center the text, but now they only seem to indicate left alignment even though I set them to center.
+
+For example, I have a simple data table with a few columns and when I set the style to Markdown and print it, the divider line between the header and the data rows doesn't look right for any column that's supposed to be centered. Left-aligned and right-aligned columns seem fine, it's only the centered ones that lost something.
+
+This is causing issues because when I paste these tables into our GitHub wiki or README files, the columns that should be centered are now showing up as left-aligned instead. Our automated documentation pipeline generates these tables and the formatting was correct before the update.
+
+I also tried explicitly setting the alignment to center for specific columns, same result. The only workaround I found is to manually edit the generated Markdown output after the fact, which kind of defeats the purpose.
+
+I'm running Python 3.11 on Ubuntu 22.04. I noticed this right after upgrading from the previous release. Not sure if maybe something changed with how the library handles alignment indicators, or if there's a dependency version issue. I also have wcwidth installed, not sure if that's relevant.
+
+Would appreciate a fix or workaround - this is blocking our docs deployment. Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-501413b6 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__markdown-format-cli__logic-algorithm__fd5fb1b4_goldeneye_xz94zi14/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-501413b6 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__markdown-format-cli__logic-algorithm__fd5fb1b4_goldeneye_xz94zi14/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__markdown-format-cli__logic-algorithm__fd5fb1b4_goldeneye_xz94zi14/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-501413b6 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__markdown-format-cli__logic-algorithm__fd5fb1b4_goldeneye_xz94zi14/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
